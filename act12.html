@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="activity12.css">
+    <title>Activity 12 - Number to Alphabet Range Converter</title>
+   
+       
+       
+</head>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+ 
+ 
+.container {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+ 
+ 
+.button, .buttons {
+    display: inline-block;
+    padding: 15px 25px;
+    font-size: 24px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    outline: none;
+    color: #fff;
+    background-color: #1cdadab9;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 9px #999;
+    margin: 10px;
+}
+ 
+.button:hover, .buttons:hover {
+    background-color: #3e8e41;
+}
+ 
+.button:active, .buttons:active {
+    background-color: #3e8e41;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+}
+ 
+ 
+.buttons {
+    background-color: #f44336;
+}
+ 
+.buttons:hover {
+    background-color: #e53935;
+}
+ 
+.buttons:active {
+    background-color: #d32f2f;
+}
+ 
+ 
+input {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 80px;
+    text-align: center;
+}
+ 
+#output {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #333;
+}
+</style>
+<body>
+ 
+    <div class="container">
+        <h1>Alphabet Array Generator</h1>
+        <label for="numberInput"></label><br>
+        <input type="number" id="numberInput" min="1" max="26">
+        <button class="button" id="convertButton">Generate</button>
+        <button class="buttons" id="clearButton">Clear</button>
+        <p id="output"></p>
+    </div>
+ 
+    <script>
+       
+        function numberToAlphabetRange(number) {
+            if (number >= 1 && number <= 26) {
+                const alphabet = [];
+                for (let i = 1; i <= number; i++) {
+                    alphabet.push(String.fromCharCode(64 + i));
+                }
+                return alphabet.join('-');
+            } else {
+                return "Please fill in the blanks.";
+            }
+        }
+ 
+       
+        document.getElementById("convertButton").addEventListener("click", function() {
+            const number = parseInt(document.getElementById("numberInput").value);
+            const letterRange = numberToAlphabetRange(number);
+            document.getElementById("output").textContent = `Generated Array: [ ${letterRange} ]`;
+        });
+ 
+     
+        document.getElementById("clearButton").addEventListener("click", function() {
+            document.getElementById("numberInput").value = '';
+            document.getElementById("output").textContent = '';
+        });
+    </script>
+ 
+</body>
+</html>

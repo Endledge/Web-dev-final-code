@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+/* Header Styling */
+.header {
+    padding: 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #22806b, #f2f534);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: left;
+    background-color: #333;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar a {
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #ff5733;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Main Layout */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px;
+    gap: 20px;
+}
+
+/* Sidebar */
+.side {
+    flex: 30%;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.side h2, .side h5, .side h3 {
+    color: #ff5733;
+    text-align: center;
+}
+
+.Contentimg {
+    background-color: #ddd;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.Contentimg img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.Contentimg img:hover {
+    transform: scale(1.05);
+}
+
+/* Main Content */
+.main {
+    flex: 65%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.main h2 {
+    color: #22806b;
+    text-align: center;
+    font-size: 26px;
+}
+
+.main p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* Footer */
+.footer {
+    padding: 20px;
+    text-align: center;
+    background: #222;
+    color: white;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .side, .main {
+        flex: 100%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+}
